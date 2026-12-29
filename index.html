@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manraj Singh Makin | Portfolio</title>
-<meta name="description" content="Portfolio of Manraj Singh Makin, a Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects in cloud incident response, detection engineering, cloud security posture, infrastructure as code, identity and access management, and network analysis.">
+<meta name="description" content="Portfolio of Manraj Singh Makin, a Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects in Kubernetes and container security, cloud incident response, detection engineering, cloud security posture, infrastructure as code, identity and access management, and network analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600;700&display=swap">
@@ -178,7 +178,7 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <div>
         <span class="label">Professional portfolio</span>
         <h1 class="headline">Cyber security student who secures identities and cloud access, and tests every control against evidence.</h1>
-        <p class="lead">Third-year Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects cover cloud incident response, cloud detection engineering, AWS security posture and infrastructure as code, identity and access management across Microsoft Entra ID and AWS, purple-team detection engineering, network forensics, protocol and packet analysis, and cloud log analysis.</p>
+        <p class="lead">Third-year Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects cover Kubernetes and container security, cloud incident response, cloud detection engineering, AWS security posture and infrastructure as code, identity and access management across Microsoft Entra ID and AWS, purple-team detection engineering, network forensics, protocol and packet analysis, and cloud log analysis.</p>
         <div class="cta">
           <a class="btn" href="#featured">View projects</a>
           <a class="btn alt" href="certificates.html">Certifications</a>
@@ -203,7 +203,7 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <a href="#project-9"><strong>10 / 10</strong><span>cloud detection rules alerted on real attacks in my own lab</span><em>Project 09</em></a>
       <a href="#project-8"><strong>0</strong><span>IAM users and no long-lived human credentials in AWS</span><em>Project 08</em></a>
       <a href="#project-2"><strong>6</strong><span>custom Snort 3 signatures, scored across every attack phase</span><em>Project 02</em></a>
-      <a href="https://github.com/Mannraj5" target="_blank" rel="noopener"><strong>12</strong><span>projects, each with code on GitHub</span><em>View all on GitHub</em></a>
+      <a href="https://github.com/Mannraj5" target="_blank" rel="noopener"><strong>13</strong><span>projects, each with code on GitHub</span><em>View all on GitHub</em></a>
     </div>
   </div>
 
@@ -227,8 +227,8 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
         <article>
           <span class="label">Cloud and identity security</span>
           <h3>Lock down access, then check the logs</h3>
-          <p>Entra ID federated with AWS for least-privilege access, baselines written in Terraform and checked against CIS, then CloudTrail and Entra logs watched by detection rules and tested with real attacks.</p>
-          <span class="refs">Projects 12, 11, 10, 08, 09</span>
+          <p>Entra ID federated with AWS for least-privilege access, baselines written in Terraform and checked against CIS, then CloudTrail and Entra logs watched by detection rules and tested with real attacks. Also a Kubernetes cluster that only runs my app from a signed image.</p>
+          <span class="refs">Projects 13, 12, 11, 10, 08, 09</span>
         </article>
       </div>
     </div>
@@ -334,6 +334,23 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <h2>More projects</h2>
       <p class="sub">More cloud security work, then earlier projects across packet analysis, forensics, protocols, robotics simulation and web development.</p>
       <div class="grid">
+        <article class="case" id="project-13">
+          <div class="top"><span class="label">Project 13</span><span class="tag">Personal project</span></div>
+          <div class="inner">
+            <h3>Kubernetes and Container Security Lab</h3>
+            <p>One small app secured from the first build to the running container on a local Kubernetes cluster, then tested by trying to break it.</p>
+            <div class="chips"><span class="chip">Kubernetes (kind)</span><span class="chip">Kyverno</span><span class="chip">cosign</span><span class="chip">Falco</span><span class="chip">Trivy</span><span class="chip">GitHub Actions</span></div>
+            <ul>
+              <li>Cut critical and high vulnerabilities from 363 to 41 with a distroless image. Only 5 of the 363 had a fix, so removing packages did the work, not patching.</li>
+              <li>The pipeline signs every image with no stored key, and Kyverno refused a privileged pod, a pod with no limits, an unsigned image and an unsigned debug container.</li>
+              <li>Testing found two controls that failed silently: a signature policy that missed debug containers, and a Falco rule that could never fire. Fixed both.</li>
+            </ul>
+            <div class="result"><b>Result</b><span>Failed CIS Kubernetes checks down from 12 to 2, both accepted with written reasons, and a Falco alert about 1 second after a shell was opened in a container. Total cost $0.</span></div>
+            <p style="margin:12px 0 0"><a class="src" href="https://github.com/Mannraj5/Project-13-Kubernetes-Container-Security" target="_blank" rel="noopener">github.com/Mannraj5/Project-13-Kubernetes-Container-Security</a></p>
+            <p style="margin:6px 0 0"><a class="src" href="https://youtu.be/pWFDAbOi5n0" target="_blank" rel="noopener">8-minute video walkthrough</a></p>
+          </div>
+        </article>
+
         <article class="case" id="project-12">
           <div class="top"><span class="label">Project 12</span><span class="tag">Personal project</span></div>
           <div class="inner">
@@ -484,8 +501,8 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
         <div class="box">
           <h3>Tools</h3>
           <div class="kv"><span class="label">Operating systems</span><div class="chips"><span class="chip">Kali Linux</span><span class="chip">Ubuntu Linux</span><span class="chip">Windows CMD</span><span class="chip">PowerShell</span></div></div>
-          <div class="kv"><span class="label">Security and networking</span><div class="chips"><span class="chip">Wireshark</span><span class="chip">Snort 3</span><span class="chip">Prowler</span><span class="chip">Checkov</span><span class="chip">Trivy</span><span class="chip">Stratus Red Team</span><span class="chip">Cisco Packet Tracer</span></div></div>
-          <div class="kv"><span class="label">Cloud and identity</span><div class="chips"><span class="chip">Microsoft Entra ID</span><span class="chip">AWS IAM Identity Center</span><span class="chip">AWS Organizations</span><span class="chip">CloudTrail</span><span class="chip">Athena</span><span class="chip">Lambda</span><span class="chip">GuardDuty</span><span class="chip">Terraform</span><span class="chip">Graph PowerShell</span><span class="chip">AWS CLI</span></div></div>
+          <div class="kv"><span class="label">Security and networking</span><div class="chips"><span class="chip">Wireshark</span><span class="chip">Snort 3</span><span class="chip">Prowler</span><span class="chip">Checkov</span><span class="chip">Trivy</span><span class="chip">Stratus Red Team</span><span class="chip">Kyverno</span><span class="chip">Falco</span><span class="chip">cosign</span><span class="chip">kube-bench</span><span class="chip">Cisco Packet Tracer</span></div></div>
+          <div class="kv"><span class="label">Cloud and identity</span><div class="chips"><span class="chip">Microsoft Entra ID</span><span class="chip">AWS IAM Identity Center</span><span class="chip">AWS Organizations</span><span class="chip">CloudTrail</span><span class="chip">Athena</span><span class="chip">Lambda</span><span class="chip">GuardDuty</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">Graph PowerShell</span><span class="chip">AWS CLI</span></div></div>
           <div class="kv"><span class="label">Detection and SIEM</span><div class="chips"><span class="chip">Elastic Security</span><span class="chip">Kibana</span><span class="chip">ES|QL</span><span class="chip">Sigma</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Docker</span></div></div>
           <div class="kv"><span class="label">Version control and testing</span><div class="chips"><span class="chip">GitHub</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span></div></div>
           <div class="kv"><span class="label">Applied AI tools</span><div class="chips"><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">GitHub Copilot</span><span class="chip">Google Gemini</span><span class="chip">Meta AI</span></div></div>
