@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manraj Singh Makin | Portfolio</title>
-<meta name="description" content="Portfolio of Manraj Singh Makin, a Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects in Azure security, Kubernetes and container security, cloud incident response, detection engineering, cloud security posture, infrastructure as code, identity and access management, and network analysis.">
+<meta name="description" content="Portfolio of Manraj Singh Makin, a Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects in Azure security, Kubernetes and container security, cloud incident response, detection engineering, cloud security posture, infrastructure as code, identity and access management, IoT red-team and blue-team testing, and network analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600;700&display=swap">
@@ -178,7 +178,7 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <div>
         <span class="label">Professional portfolio</span>
         <h1 class="headline">Cyber security student who secures identities and cloud access, and tests every control against evidence.</h1>
-        <p class="lead">Third-year Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects cover Azure security, Kubernetes and container security, cloud incident response, cloud detection engineering, AWS security posture and infrastructure as code, identity and access management across Microsoft Entra ID and AWS, purple-team detection engineering, network forensics, protocol and packet analysis, and cloud log analysis.</p>
+        <p class="lead">Third-year Bachelor of Information Technology (Cyber Security) student at Deakin University. Projects cover Azure security, Kubernetes and container security, cloud incident response, cloud detection engineering, AWS security posture and infrastructure as code, identity and access management across Microsoft Entra ID and AWS, purple-team and IoT red-team/blue-team detection engineering, network forensics, protocol and packet analysis, and cloud log analysis.</p>
         <div class="cta">
           <a class="btn" href="#featured">View projects</a>
           <a class="btn alt" href="certificates.html">Certifications</a>
@@ -203,7 +203,7 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <a href="#project-9"><strong>10 / 10</strong><span>cloud detection rules alerted on real attacks in my own lab</span><em>Project 09</em></a>
       <a href="#project-8"><strong>0</strong><span>IAM users and no long-lived human credentials in AWS</span><em>Project 08</em></a>
       <a href="#project-2"><strong>6</strong><span>custom Snort 3 signatures, scored across every attack phase</span><em>Project 02</em></a>
-      <a href="https://github.com/Mannraj5" target="_blank" rel="noopener"><strong>14</strong><span>projects, each with code on GitHub</span><em>View all on GitHub</em></a>
+      <a href="https://github.com/Mannraj5" target="_blank" rel="noopener"><strong>16</strong><span>projects, each with code on GitHub</span><em>View all on GitHub</em></a>
     </div>
   </div>
 
@@ -215,8 +215,8 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
         <article>
           <span class="label">Detection engineering</span>
           <h3>Write detections, then test them</h3>
-          <p>Sigma rules run in Elastic Security and tested with real cloud attacks, plus custom Snort 3 signatures and SQL detections scored against planted attacks and benign look-alikes.</p>
-          <span class="refs">Projects 12, 09, 02, 06</span>
+          <p>Sigma rules run in Elastic Security and tested with real cloud attacks, plus custom Snort 3 and Suricata signatures and SQL detections scored against planted attacks and benign look-alikes.</p>
+          <span class="refs">Projects 16, 15, 12, 09, 02, 06</span>
         </article>
         <article>
           <span class="label">Network and packet analysis</span>
@@ -334,6 +334,40 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
       <h2>More projects</h2>
       <p class="sub">More cloud security work, then earlier projects across packet analysis, forensics, protocols, robotics simulation and web development.</p>
       <div class="grid">
+        <article class="case" id="project-16">
+          <div class="top"><span class="label">Project 16</span><span class="tag">Personal project</span></div>
+          <div class="inner">
+            <h3>IoT Red Team vs Blue Team</h3>
+            <p>Attacking a deliberately vulnerable IoT device (OWASP IoTGoat) through the full kill chain, while detecting and shutting down every stage from a separate monitor &mdash; all offline in VirtualBox.</p>
+            <div class="chips"><span class="chip">OWASP IoTGoat</span><span class="chip">Kali Linux</span><span class="chip">Suricata</span><span class="chip">Wireshark</span><span class="chip">binwalk</span><span class="chip">MITRE ATT&amp;CK</span></div>
+            <ul>
+              <li>Got a root shell through a real command-injection flaw in the device's web interface, not the backdoor the firmware ships with, after pulling credentials straight out of the firmware image offline with binwalk.</li>
+              <li>Caught every kill-chain stage from the monitor with content-based Suricata rules that match the payload rather than the port, each mapped to MITRE ATT&amp;CK.</li>
+              <li>Hardened the device and re-ran the whole attack to prove the fixes held: the command-injection endpoint returns 404 and the persistence backdoor is gone.</li>
+            </ul>
+            <div class="result"><b>Result</b><span>A detection for every stage of the kill chain, then a full before-and-after re-test confirming each fix. Runs fully offline on an isolated network, total cost $0.</span></div>
+            <p style="margin:12px 0 0"><a class="src" href="https://github.com/Mannraj5/Project-16-IoT-Red-Blue-Team" target="_blank" rel="noopener">github.com/Mannraj5/Project-16-IoT-Red-Blue-Team</a></p>
+            <p style="margin:6px 0 0"><a class="src" href="https://youtu.be/VTh979gKxJ8" target="_blank" rel="noopener">Video walkthrough</a></p>
+          </div>
+        </article>
+
+        <article class="case" id="project-15">
+          <div class="top"><span class="label">Project 15</span><span class="tag">Personal project</span></div>
+          <div class="inner">
+            <h3>Cloud Attack and Defend</h3>
+            <p>Breaking into deliberately vulnerable AWS setups across flAWS, flAWS2 and CloudGoat, then writing the fix and the detection for each one.</p>
+            <div class="chips"><span class="chip">flAWS / flAWS2</span><span class="chip">CloudGoat</span><span class="chip">IAM privesc</span><span class="chip">SSRF</span><span class="chip">GuardDuty</span><span class="chip">MITRE ATT&amp;CK</span></div>
+            <ul>
+              <li>Exploited 13 of 14 challenges &mdash; public buckets, a leaked key in a git history, a public snapshot, SSRF to the EC2 metadata service, and IAM privilege escalation.</li>
+              <li>Escalated a low-privilege IAM user to admin three ways, and breached a server's instance role to read a private bucket of card data.</li>
+              <li>Turned each attack into a defence: 3 new detection rules in my detection repo, and GuardDuty proven to catch stolen instance credentials.</li>
+            </ul>
+            <div class="result"><b>Result</b><span>Every finding has an attack path, a fix and a detection. Ran in a budget-alarmed sandbox and destroyed everything, total cost US$0.02.</span></div>
+            <p style="margin:12px 0 0"><a class="src" href="https://github.com/Mannraj5/Project-15-Cloud-Attack-and-Defend" target="_blank" rel="noopener">github.com/Mannraj5/Project-15-Cloud-Attack-and-Defend</a></p>
+            <p style="margin:6px 0 0"><a class="src" href="https://youtu.be/ZwBID7m74RU" target="_blank" rel="noopener">7-minute video walkthrough</a></p>
+          </div>
+        </article>
+
         <article class="case" id="project-14">
           <div class="top"><span class="label">Project 14</span><span class="tag">Personal project</span></div>
           <div class="inner">
