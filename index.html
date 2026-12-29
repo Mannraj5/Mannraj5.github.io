@@ -377,7 +377,7 @@ footer{background:var(--band);color:var(--band-muted);font-size:13px;font-family
             <ul>
               <li>Found that the guardrail policy meant to block CloudTrail tampering had never been attached, so the first attack worked. Attached it with Terraform; the re-run was denied and still alerted.</li>
               <li>A Lambda switched off backdoor access keys in 2 and 4 minutes, before the first alert arrived.</li>
-              <li>Three attacks raised no alert. Wrote a new Sigma rule for each, and all three fired on the real events on their first run.</li>
+              <li>Two attacks raised no alert and a third was only partly detected. Wrote a new Sigma rule for each gap, and all three fired on the real events on their first run.</li>
             </ul>
             <div class="result"><b>Result</b><span>6 runs: 2 blocked, 2 contained automatically, 3 gaps closed with new rules. Evidence hashed and locked, with a Notifiable Data Breaches assessment for each run.</span></div>
             <p style="margin:12px 0 0"><a class="src" href="https://github.com/Mannraj5/Project-12-Cloud-Incident-Response" target="_blank" rel="noopener">github.com/Mannraj5/Project-12-Cloud-Incident-Response</a></p>
